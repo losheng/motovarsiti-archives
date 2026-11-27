@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Not archived - MotoVarsiti</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;background:#fff;margin:40px}h1{color:#CC0033;font-size:20px}</style></head>
+<body><h1>This page was not preserved</h1>
+<p>The Internet Archive never captured this part of motovarsiti.org, so it could not be restored.</p>
+<p><a href="index.html" data-path="index.html">Back to MotoVarsiti</a> &middot; <a href="pipermail/motovarsiti/index.html" data-path="pipermail/motovarsiti/index.html">Mailing list archive</a></p>
+<script>
+// project sites live under /<repo>/ on github.io; point the links there
+if (location.hostname.endsWith("github.io")) {
+  const first = location.pathname.split("/")[1] || "";
+  const siteDirs = ["pipermail", "reports", "reviews", "photos", "images", "assets"];
+  const base = first && !first.includes(".") && !siteDirs.includes(first) ? "/" + first + "/" : "/";
+  document.querySelectorAll("a[data-path]").forEach(a => a.href = base + a.dataset.path);
+}
+</script>
+</body></html>

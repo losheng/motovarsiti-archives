@@ -1,0 +1,137 @@
+/* Replaces the DynLayer/List/MenuList widgets of the original site (c.1999-2001).
+   Colours and sizes follow js_lib/list.js defaults. */
+
+/* List widget: grey box of stacked link rows */
+.mv-list, .mv-menulist {
+  list-style: none; margin: 0; padding: 0;
+  background: #C0C0C0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt;
+  z-index: 20;
+}
+.mv-list li, .mv-menulist li { margin: 0 0 1px 0; background: #E6E6E6; }
+.mv-list a, .mv-menulist a, .mv-menulist summary {
+  display: block; padding: 2px 5px; color: #0000FF; text-decoration: none;
+}
+.mv-list a:hover, .mv-menulist a:hover, .mv-menulist summary:hover { background: #D1D1D1; }
+.mv-list a:active { background: #0000A0; color: #FFFFAA; }
+
+/* Signpost slide-out menu (About Us, Trip Reports, Links) */
+.mv-signpost { position: absolute; z-index: 10; width: 170px; transition: transform .35s ease; }
+.mv-signpost.out { transform: translateX(-120px); }
+.mv-signpost-btn { border: 0; padding: 0; background: none; cursor: pointer; display: block; }
+.mv-signpost .mv-list { position: absolute; left: 50px; top: 10px; width: 100px; }
+.mv-signpost:not(.out) .mv-list { visibility: hidden; }
+
+/* Bike reviews menu: make / model tree */
+.mv-menulist { position: absolute; font-size: 16pt; }
+.mv-menulist summary { cursor: pointer; list-style: none; color: #000; }
+.mv-menulist summary::-webkit-details-marker { display: none; }
+.mv-menulist summary::before { content: "\25B8"; display: inline-block; width: 14px; font-size: 12pt; color: #555; }
+.mv-menulist details[open] > summary::before { content: "\25BE"; }
+.mv-menulist ul { list-style: none; margin: 0; padding: 0 0 0 18px; background: #E6E6E6; }
+.mv-menulist ul li { margin: 0; font-size: 13pt; }
+
+/* Home page: hovering a nav picture highlights it, as the original did */
+.mv-home .mv-hot img { outline: 3px solid red; }
+
+/* Links page tabs */
+.mv-tab[hidden] { display: none; }
+
+.mv-back { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; margin: 8px; }
+
+/* Missing images (never captured by the Wayback Machine) show their alt text */
+img.mv-missing { background: transparent; outline: 1px dashed #CCC; color: #999; font: 9pt Arial, Helvetica, sans-serif; }
+
+/* ===================================================================
+   Site frame: a light, period-appropriate refresh.
+   Pages sit on a white "sheet" in a Win98-ish bevelled window with a
+   navy title bar; the original markup inside is left untouched.
+   =================================================================== */
+:root {
+  --desk: #C9CCDA;          /* soft grey-blue desktop */
+  --navy: #000080;
+  --navy2: #1084D0;
+  --silver: #D4D0C8;
+  --ink: #1C1C28;
+  --muted: #5A5A6E;
+  --red: #CC0033;           /* the site's own accent colour */
+}
+html { background: var(--desk); }
+body.mv {
+  margin: 0; padding: 24px 12px 32px;
+  background: var(--desk) !important;
+  background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px) !important;
+  background-size: 6px 6px !important;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* title bar + nav: one "window" with the page sheet */
+.mv-bar, .mv-page, .mv-foot { max-width: 760px; margin: 0 auto; box-sizing: border-box; }
+.mv-bar {
+  border: 2px solid; border-color: #FFF #404040 #404040 #FFF;
+  border-bottom: 0; background: var(--silver);
+  box-shadow: 1px 0 0 #000;
+}
+.mv-title {
+  display: flex; align-items: baseline; gap: 12px; padding: 5px 10px;
+  background: linear-gradient(90deg, var(--navy), var(--navy2));
+  font: bold 15px/1.3 Tahoma, Verdana, Arial, sans-serif; color: #FFF;
+}
+.mv-title a { color: #FFF; text-decoration: none; letter-spacing: .5px; }
+.mv-title span { font-weight: normal; font-size: 11px; opacity: .8; }
+.mv-nav { display: flex; flex-wrap: wrap; gap: 3px; padding: 5px 6px; }
+.mv-nav a {
+  font: 12px/1 Tahoma, Verdana, Arial, sans-serif; color: #000; text-decoration: none;
+  padding: 5px 10px; background: var(--silver);
+  border: 2px solid; border-color: #FFF #808080 #808080 #FFF;
+}
+.mv-nav a:hover { background: #E4E1DA; }
+.mv-nav a:active, .mv-nav a.on { border-color: #808080 #FFF #FFF #808080; background: #E8E6E0; font-weight: bold; }
+
+.mv-page {
+  position: relative;               /* the original absolute layers now anchor here */
+  background: #FFF;
+  border: 2px solid; border-color: #FFF #404040 #404040 #FFF;
+  border-top: 1px solid #808080;
+  box-shadow: 1px 1px 0 #000, 6px 8px 0 rgba(0,0,40,.12);
+}
+.mv-foot {
+  padding: 10px 4px; text-align: right;
+  font: italic 11px/1.4 Georgia, "Times New Roman", serif; color: var(--muted);
+}
+.mv-foot a { color: var(--muted); }
+
+/* original fixed-position layouts: keep pixel positions, centre the sheet */
+.mv-layout .mv-page { min-height: 470px; overflow: visible; }  /* mv.js grows it to fit */
+
+/* text pages (trip reports, reviews, photo albums): readable measure */
+.mv-text .mv-page { padding: 28px 40px 36px; line-height: 1.55; font-size: 15px; }
+.mv-text .mv-page font[face] { font-family: Arial, Helvetica, sans-serif; }
+.mv-text .mv-page p { margin: 0 0 .9em; }
+.mv-text .mv-page img { max-width: 100%; height: auto; }
+.mv-text .mv-page table { max-width: 100%; }
+.mv-text .mv-page b, .mv-text .mv-page strong { color: #111; }
+.mv-text .mv-page a { color: #0000CC; }
+.mv-text .mv-page a:visited { color: #551A8B; }
+.mv-text .mv-page hr { border: 0; border-top: 1px solid #BBB; border-bottom: 1px solid #FFF; }
+
+/* mailing-list archive (Mailman pipermail) */
+.mv-archive .mv-page { padding: 24px 36px 32px; font: 14px/1.5 Verdana, Tahoma, Arial, sans-serif; }
+.mv-archive .mv-page h1 { font: bold 20px/1.3 Tahoma, Verdana, Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
+.mv-archive .mv-page pre {
+  white-space: pre-wrap; word-wrap: break-word;
+  font: 13px/1.5 "Courier New", Courier, monospace;
+  background: #FBFBF4; border: 1px solid #DDD8C8; padding: 12px 14px; margin: 0;
+}
+.mv-archive .mv-page ul { padding-left: 22px; }
+.mv-archive .mv-page li { margin: 2px 0; }
+.mv-archive .mv-page table { border-collapse: collapse; }
+.mv-archive .mv-page td { padding: 4px 10px; border: 1px solid #BBB; }
+.mv-archive .mv-page tr:nth-child(even) td { background: #F4F4FA; }
+.mv-archive .mv-page i { color: var(--muted); }
+
+@media (max-width: 600px) {
+  body.mv { padding: 0 0 20px; }
+  .mv-text .mv-page, .mv-archive .mv-page { padding: 18px 16px 24px; }
+  .mv-title span { display: none; }
+}
